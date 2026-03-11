@@ -6,21 +6,6 @@ require("dotenv").config();
 // hand-in_1 as '/' #1
 app.use(express.static(path.join(__dirname, "../", "public")));
 
-const whoamiGET = (req, res) => {
-  let message =
-    "I'm Philip, 19 y/o and studying software engineering! I want to get my motorcycle license soon :).";
-
-  const paramsGET = Object.entries(req.query);
-  if (paramsGET.length >= 1) {
-    message += " By the way, I love your request query string!!!";
-  }
-
-  res.status(200).send({
-    message,
-    queryString: paramsGET.length >= 1 ? req.query : null,
-  });
-};
-
 // dynamic route #2
 app.get(["/whoareyou", "/whoareyou/:username"], (req, res) => {
   const username = req.params.username;
@@ -39,6 +24,21 @@ app.get(["/whoareyou", "/whoareyou/:username"], (req, res) => {
     message,
   });
 });
+
+const whoamiGET = (req, res) => {
+  let message =
+    "I'm Philip, 19 y/o and studying software engineering! I want to get my motorcycle license soon :).";
+
+  const paramsGET = Object.entries(req.query);
+  if (paramsGET.length >= 1) {
+    message += " By the way, I love your request query string!!!";
+  }
+
+  res.status(200).send({
+    message,
+    queryString: paramsGET.length >= 1 ? req.query : null,
+  });
+};
 
 const whoamiDELETE = (_, res) => {
   const message = "Why do you want to delete me :(? I will not allow that!";
